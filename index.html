@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Команда нутрициологов — доказательный подход к питанию</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #FFF8F0; --cream: #F5F0E8; --green: #4A7C59; --green-light: #6a9e77;
+    --terra: #C67B5C; --text: #2D2D2D; --gray: #6B6B6B; --border: #E0D8CE;
+  }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+  /* HEADER */
+  header {
+    background: #fff; border-bottom: 1px solid var(--border);
+    padding: 0 5%; display: flex; align-items: center;
+    justify-content: space-between; position: sticky; top: 0; z-index: 100; min-height: 68px;
+  }
+  .logo-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; }
+  .logo-sub  { font-size: 0.78rem; color: var(--gray); }
+  .btn {
+    background: var(--green); color: #fff; border: none; padding: 10px 24px;
+    border-radius: 6px; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+    cursor: pointer; text-decoration: none; transition: background 0.2s; display: inline-block;
+  }
+  .btn:hover { background: var(--green-light); }
+  .btn-white { background: #fff; color: var(--green); }
+  .btn-white:hover { background: var(--cream); color: var(--green); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--cream) 0%, #ede8df 100%);
+    padding: 80px 5%; display: flex; align-items: center; gap: 60px;
+  }
+  .hero-text { flex: 1; }
+  .hero-text h1 { font-size: 2.6rem; line-height: 1.25; margin-bottom: 16px; }
+  .hero-text p  { font-size: 1.05rem; color: var(--gray); margin-bottom: 32px; max-width: 480px; }
+  .hero-badges { display: flex; gap: 28px; margin-bottom: 36px; flex-wrap: wrap; }
+  .badge-num   { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--green); font-weight: 600; }
+  .badge-label { font-size: 0.78rem; color: var(--gray); }
+  .hero-photos { display: flex; gap: 12px; flex-shrink: 0; }
+  .hero-photo  { width: 140px; height: 180px; border-radius: 12px; overflow: hidden; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .hero-photo.placeholder {
+    background: var(--border); display: flex; align-items: center;
+    justify-content: center; color: var(--gray); font-size: 0.78rem; text-align: center; padding: 8px;
+  }
+
+  /* SECTIONS */
+  section { padding: 72px 5%; }
+  section:nth-child(even) { background: #fff; }
+  .section-title { font-size: 2rem; margin-bottom: 8px; }
+  .section-sub   { color: var(--gray); margin-bottom: 48px; font-size: 0.95rem; }
+
+  /* SPECIALISTS */
+  .specialists-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+  .spec-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .spec-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.09); transform: translateY(-3px); }
+  .spec-photo { height: 260px; overflow: hidden; }
+  .spec-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .spec-photo.placeholder {
+    background: var(--cream); display: flex; align-items: center;
+    justify-content: center; color: var(--gray); font-size: 0.82rem;
+  }
+  .spec-info { padding: 20px; }
+  .spec-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
+  .spec-spec  { font-size: 0.8rem; color: var(--green); font-weight: 500; margin-bottom: 10px; }
+  .spec-desc  { font-size: 0.85rem; color: var(--gray); margin-bottom: 14px; }
+  .spec-price { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--terra); }
+  .spec-price span { font-family: 'Inter', sans-serif; font-size: 0.78rem; color: var(--gray); font-weight: 400; }
+  .spec-btn { display: block; margin-top: 14px; text-align: center; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .service-card {
+    background: var(--cream); border-radius: 12px; padding: 28px 24px;
+    border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .service-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+  .service-card p  { font-size: 0.88rem; color: var(--gray); margin-bottom: 16px; }
+  .service-price   { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--terra); font-weight: 600; }
+  .service-price span { font-size: 0.8rem; color: var(--gray); font-family: 'Inter', sans-serif; font-weight: 400; }
+
+  /* CALCULATORS */
+  .calc-tabs { display: flex; gap: 2px; margin-bottom: 32px; background: var(--cream); border-radius: 8px; padding: 4px; }
+  .calc-tab {
+    flex: 1; text-align: center; padding: 10px; border-radius: 6px;
+    cursor: pointer; font-size: 0.88rem; font-weight: 500; transition: all 0.2s; color: var(--gray);
+  }
+  .calc-tab.active { background: #fff; color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  .calc-panel { display: none; }
+  .calc-panel.active { display: block; }
+
+  /* BIO AGE */
+  .bio-question { margin-bottom: 22px; }
+  .bio-question p { font-weight: 500; margin-bottom: 10px; font-size: 0.92rem; }
+  .bio-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bio-option {
+    padding: 7px 16px; border: 1.5px solid var(--border); border-radius: 20px;
+    cursor: pointer; font-size: 0.85rem; transition: all 0.2s; background: #fff;
+  }
+  .bio-option.selected { border-color: var(--green); background: var(--green); color: #fff; }
+  .bio-result {
+    display: none; margin-top: 28px; padding: 24px; background: var(--cream);
+    border-radius: 12px; text-align: center;
+  }
+  .bio-result-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--green); line-height: 1; }
+
+  /* КБЖУ */
+  .kbju-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 600px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.85rem; font-weight: 500; color: var(--gray); }
+  .form-group input, .form-group select {
+    padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-size: 0.92rem; font-family: 'Inter', sans-serif; background: #fff; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--green); }
+  .form-group.full { grid-column: 1 / -1; }
+  .kbju-result { display: none; margin-top: 28px; padding: 24px; background: var(--cream); border-radius: 12px; }
+  .kbju-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .kbju-item { text-align: center; }
+  .kbju-num   { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--green); }
+  .kbju-label { font-size: 0.75rem; color: var(--gray); }
+
+  /* ОПРОСНИК «НЕЖЕЛАТЕЛЬНЫЕ ПРОДУКТЫ» */
+  .quiz-step { display: none; }
+  .quiz-step.active { display: block; }
+  .quiz-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .quiz-check {
+    display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px;
+    border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer;
+    transition: all 0.2s; background: #fff; user-select: none;
+  }
+  .quiz-check:hover { border-color: var(--green); }
+  .quiz-check.selected { border-color: var(--terra); background: #fef8f5; }
+  .quiz-check input[type=checkbox] { display: none; }
+  .quiz-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+  .quiz-check-name  { font-weight: 500; font-size: 0.9rem; }
+  .quiz-check-hint  { font-size: 0.78rem; color: var(--gray); }
+  .quiz-result { margin-top: 8px; }
+  .prod-group { margin-bottom: 28px; }
+  .prod-group h3 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .prod-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .prod-tag {
+    background: #fff; border: 1px solid var(--border); border-radius: 20px;
+    padding: 5px 14px; font-size: 0.82rem;
+  }
+  .prod-tag.bad { background: #fef0f0; border-color: #e8b4b4; color: #8b2020; }
+  .prod-note { font-size: 0.8rem; color: var(--gray); font-style: italic; }
+  .quiz-empty { color: var(--gray); font-size: 0.9rem; }
+
+  /* CTA */
+  .cta-section { background: var(--green); color: #fff; text-align: center; padding: 72px 5%; }
+  .cta-section h2 { font-size: 2rem; color: #fff; margin-bottom: 12px; }
+  .cta-section p  { opacity: 0.85; margin-bottom: 32px; }
+
+  footer { background: #2D2D2D; color: #aaa; text-align: center; padding: 28px 5%; font-size: 0.82rem; }
+
+  @media (max-width: 768px) {
+    .hero { flex-direction: column; padding: 48px 5%; }
+    .hero-photos { display: none; }
+    .hero-text h1 { font-size: 1.9rem; }
+    .kbju-form { grid-template-columns: 1fr; }
+    .kbju-grid { grid-template-columns: repeat(2, 1fr); }
+    .calc-tabs { flex-wrap: wrap; }
+    header { padding: 0 4%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div>
+    <div class="logo-name">Нутрициологи</div>
+    <div class="logo-sub">Команда врачей · доказательный подход · Пермь</div>
+  </div>
+  <a href="https://vk.com/eremeevamargo" target="_blank" class="btn">Записаться</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <h1>Питание, которое работает на вас</h1>
+    <p>Команда из 4 врачей-нутрициологов с медицинским образованием. Доказательный подход, индивидуальные программы, реальные результаты.</p>
+    <div class="hero-badges">
+      <div class="badge"><div class="badge-num">4</div><div class="badge-label">эксперта</div></div>
+      <div class="badge"><div class="badge-num">10+</div><div class="badge-label">лет суммарного<br>опыта</div></div>
+      <div class="badge"><div class="badge-num">500+</div><div class="badge-label">клиентов</div></div>
+    </div>
+    <a href="#specialists" class="btn">Выбрать специалиста →</a>
+  </div>
+  <div class="hero-photos">
+    <div class="hero-photo"><img src="rita.jpg" alt="Маргарита Еремеева"></div>
+    <div class="hero-photo placeholder">📷<br>Специалист<br>2</div>
+    <div class="hero-photo placeholder">📷<br>Специалист<br>3</div>
+    <div class="hero-photo placeholder">📷<br>Специалист<br>4</div>
+  </div>
+</div>
+
+<!-- СПЕЦИАЛИСТЫ -->
+<section id="specialists">
+  <h2 class="section-title">Наши специалисты</h2>
+  <p class="section-sub">Каждый эксперт — узкая специализация и медицинское образование</p>
+  <div class="specialists-grid">
+
+    <div class="spec-card">
+      <div class="spec-photo"><img src="rita.jpg" alt="Маргарита Еремеева"></div>
+      <div class="spec-info">
+        <h3>Маргарита Еремеева</h3>
+        <div class="spec-spec">Коррекция веса · ЖКТ · Гормоны</div>
+        <p class="spec-desc">Врач-нутрициолог, ПГМИ. Работает с нарушениями обмена веществ, пищевым поведением и хроническими заболеваниями.</p>
+        <div class="spec-price">от ХХХ₽ <span>/ консультация</span></div>
+        <a href="https://vk.com/eremeevamargo" target="_blank" class="btn spec-btn">Записаться</a>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-photo placeholder">📷 Фото появится скоро</div>
+      <div class="spec-info">
+        <h3>Специалист 2</h3>
+        <div class="spec-spec">Спортивное питание · Набор массы</div>
+        <p class="spec-desc">Врач-нутрициолог. Работает со спортсменами и людьми с активным образом жизни.</p>
+        <div class="spec-price">от ХХХ₽ <span>/ консультация</span></div>
+        <a href="https://vk.com/eremeevamargo" target="_blank" class="btn spec-btn">Записаться</a>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-photo placeholder">📷 Фото появится скоро</div>
+      <div class="spec-info">
+        <h3>Специалист 3</h3>
+        <div class="spec-spec">Детское питание · Семейный рацион</div>
+        <p class="spec-desc">Нутрициолог для всей семьи. Специализация — питание детей, подростков и беременных.</p>
+        <div class="spec-price">от ХХХ₽ <span>/ консультация</span></div>
+        <a href="https://vk.com/eremeevamargo" target="_blank" class="btn spec-btn">Записаться</a>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-photo placeholder">📷 Фото появится скоро</div>
+      <div class="spec-info">
+        <h3>Специалист 4</h3>
+        <div class="spec-spec">Превентивная нутрициология · Анализы</div>
+        <p class="spec-desc">Работает с дефицитными состояниями, разбором анализов и профилактикой через питание.</p>
+        <div class="spec-price">от ХХХ₽ <span>/ консультация</span></div>
+        <a href="https://vk.com/eremeevamargo" target="_blank" class="btn spec-btn">Записаться</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section>
+  <h2 class="section-title">Услуги и цены</h2>
+  <p class="section-sub">Прозрачный прайс без скрытых условий</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Первичная консультация</h3>
+      <p>Сбор анамнеза, анализ рациона, разбор анализов, цели и план работы. 60–90 минут.</p>
+      <div class="service-price">от ХХХ₽ <span>/ сессия</span></div>
+    </div>
+    <div class="service-card">
+      <h3>Повторная консультация</h3>
+      <p>Контроль динамики, коррекция плана питания, ответы на вопросы. 45 минут.</p>
+      <div class="service-price">от ХХХ₽ <span>/ сессия</span></div>
+    </div>
+    <div class="service-card">
+      <h3>Программа ведения 1 месяц</h3>
+      <p>2 консультации + план питания + чек-листы + поддержка в чате 30 дней.</p>
+      <div class="service-price">от ХХХ₽ <span>/ месяц</span></div>
+    </div>
+    <div class="service-card">
+      <h3>Разбор анализов</h3>
+      <p>Интерпретация биохимии, ОАК, гормонов щитовидной железы, витаминов с нутрициологическими рекомендациями.</p>
+      <div class="service-price">от ХХХ₽ <span>/ разбор</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОРЫ -->
+<section>
+  <h2 class="section-title">Онлайн-инструменты</h2>
+  <p class="section-sub">Бесплатно — для предварительной самооценки</p>
+
+  <div class="calc-tabs">
+    <div class="calc-tab active" onclick="switchTab('bioage')">🧬 Биологический возраст</div>
+    <div class="calc-tab" onclick="switchTab('kbju')">🥗 Калькулятор КБЖУ</div>
+    <div class="calc-tab" onclick="switchTab('products')">🚫 Нежелательные продукты</div>
+  </div>
+
+  <!-- БИО ВОЗРАСТ -->
+  <div class="calc-panel active" id="tab-bioage">
+    <p style="color:var(--gray);margin-bottom:28px;font-size:0.9rem">Ответьте на 15 вопросов — узнайте свой биологический возраст.</p>
+    <div id="bioQuestions"></div>
+    <button class="btn" onclick="calcBioAge()" style="margin-top:12px">Рассчитать</button>
+    <div class="bio-result" id="bioResult">
+      <p style="color:var(--gray);font-size:0.88rem;margin-bottom:4px">Ваш биологический возраст</p>
+      <div class="bio-result-num" id="bioResultNum">—</div>
+      <p id="bioResultText" style="color:var(--gray);margin-top:8px"></p>
+      <p style="font-size:0.8rem;color:var(--gray);margin-top:12px">* Оценка ориентировочная. Для точной диагностики обратитесь к специалисту.</p>
+    </div>
+  </div>
+
+  <!-- КБЖУ -->
+  <div class="calc-panel" id="tab-kbju">
+    <div class="kbju-form">
+      <div class="form-group">
+        <label>Пол</label>
+        <select id="kGender"><option value="f">Женский</option><option value="m">Мужской</option></select>
+      </div>
+      <div class="form-group">
+        <label>Возраст (лет)</label>
+        <input type="number" id="kAge" placeholder="30" min="15" max="90">
+      </div>
+      <div class="form-group">
+        <label>Рост (см)</label>
+        <input type="number" id="kHeight" placeholder="165" min="140" max="220">
+      </div>
+      <div class="form-group">
+        <label>Вес (кг)</label>
+        <input type="number" id="kWeight" placeholder="65" min="30" max="250">
+      </div>
+      <div class="form-group">
+        <label>Активность</label>
+        <select id="kActivity">
+          <option value="1.2">Сидячий образ жизни</option>
+          <option value="1.375">Лёгкая (1–3 тр/нед)</option>
+          <option value="1.55" selected>Умеренная (3–5 тр/нед)</option>
+          <option value="1.725">Высокая (6–7 тр/нед)</option>
+          <option value="1.9">Очень высокая (спортсмены)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Цель</label>
+        <select id="kGoal">
+          <option value="-500">Похудение (−500 ккал)</option>
+          <option value="0" selected>Поддержание веса</option>
+          <option value="300">Набор массы (+300 ккал)</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <button class="btn" onclick="calcKBJU()">Рассчитать КБЖУ</button>
+      </div>
+    </div>
+    <div class="kbju-result" id="kbjuResult">
+      <div class="kbju-grid">
+        <div class="kbju-item"><div class="kbju-num" id="kCal">—</div><div class="kbju-label">Калории (ккал)</div></div>
+        <div class="kbju-item"><div class="kbju-num" id="kProt">—</div><div class="kbju-label">Белки (г)</div></div>
+        <div class="kbju-item"><div class="kbju-num" id="kFat">—</div><div class="kbju-label">Жиры (г)</div></div>
+        <div class="kbju-item"><div class="kbju-num" id="kCarb">—</div><div class="kbju-label">Углеводы (г)</div></div>
+      </div>
+      <p style="font-size:0.8rem;color:var(--gray);margin-top:16px">Формула Миффлина–Сан Жеора. Точный расчёт с учётом анализов — на консультации.</p>
+    </div>
+  </div>
+
+  <!-- НЕЖЕЛАТЕЛЬНЫЕ ПРОДУКТЫ — ОПРОСНИК -->
+  <div class="calc-panel" id="tab-products">
+
+    <!-- ШАГ 1 -->
+    <div class="quiz-step active" id="qStep1">
+      <p style="font-weight:500;margin-bottom:20px">Отметьте всё, что относится к вашей ситуации:</p>
+      <div class="quiz-checks" id="quizChecks"></div>
+      <button class="btn" onclick="showQuizResult()">Показать нежелательные продукты →</button>
+    </div>
+
+    <!-- ШАГ 2 — РЕЗУЛЬТАТ -->
+    <div class="quiz-step" id="qStep2">
+      <button onclick="resetQuiz()" style="background:none;border:none;color:var(--green);cursor:pointer;font-size:0.88rem;margin-bottom:24px;padding:0">← Пройти заново</button>
+      <div class="quiz-result" id="quizResult"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Готовы начать?</h2>
+  <p>Подберём специалиста под вашу задачу и составим индивидуальный план</p>
+  <a href="https://vk.com/eremeevamargo" target="_blank" class="btn btn-white">Записаться во ВКонтакте →</a>
+</div>
+
+<footer>
+  <p>© 2026 Команда нутрициологов · Пермь</p>
+  <p style="margin-top:6px"><a href="https://vk.com/eremeevamargo" target="_blank" style="color:#aaa">ВКонтакте: vk.com/eremeevamargo</a></p>
+</footer>
+
+<script>
+// ===== ВКЛАДКИ =====
+function switchTab(tab) {
+  const tabs   = ['bioage','kbju','products'];
+  const labels = document.querySelectorAll('.calc-tab');
+  tabs.forEach((t, i) => {
+    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+    labels[i].classList.toggle('active', t === tab);
+  });
+}
+
+// ===== БИО ВОЗРАСТ =====
+const bioQuestions = [
+  { q:"1. Вы курите?", opts:[["Нет",0],["Бросил(а) > 5 лет",1],["Бросил(а) < 5 лет",3],["Да",6]] },
+  { q:"2. Физическая активность в неделю", opts:[["4+ раза",-2],["2–3 раза",0],["1 раз",2],["Почти нет",4]] },
+  { q:"3. Сколько часов вы спите?", opts:[["7–9 часов",-1],["6–7 часов",1],["< 6 или > 9",3]] },
+  { q:"4. Овощи и зелень в рационе", opts:[["Каждый день",-1],["3–4 раза в неделю",0],["Редко",2]] },
+  { q:"5. Сколько воды пьёте в день?", opts:[["1,5–2 л и более",-1],["0,5–1,5 л",1],["< 0,5 л",3]] },
+  { q:"6. Хронические заболевания", opts:[["Нет",0],["1–2",2],["Более 2 / серьёзные",5]] },
+  { q:"7. Фастфуд / полуфабрикаты", opts:[["Редко или никогда",0],["1–2 раза в неделю",2],["Чаще 3 раз",4]] },
+  { q:"8. Уровень стресса", opts:[["Низкий",0],["Умеренный",1],["Высокий, постоянный",4]] },
+  { q:"9. Алкоголь", opts:[["Не употребляю",0],["Редко (праздники)",1],["1–2 раза/нед",3],["Чаще",6]] },
+  { q:"10. Профилактические осмотры", opts:[["Раз в год и чаще",-1],["Раз в 2–3 года",1],["Почти никогда",3]] },
+  { q:"11. ИМТ (индекс массы тела)", opts:[["18,5–24,9 (норма)",-1],["25–29,9 (избыток)",2],["30+ или < 18,5",4]] },
+  { q:"12. Прогулки на воздухе", opts:[["Ежедневно, 30+ мин",-1],["Несколько раз в неделю",0],["Редко",2]] },
+  { q:"13. Завтрак", opts:[["Завтракаю каждый день",-1],["Иногда пропускаю",1],["Почти не завтракаю",2]] },
+  { q:"14. Жареная еда в рационе", opts:[["Редко или никогда",0],["1–2 раза в неделю",1],["Почти каждый день",3]] },
+  { q:"15. Общая оценка самочувствия", opts:[["Отлично",-2],["Хорошо",0],["Удовлетворительно",2],["Плохо",4]] },
+];
+const bioAnswers = {};
+
+function renderBioQuestions() {
+  const c = document.getElementById('bioQuestions');
+  bioQuestions.forEach((item, qi) => {
+    const d = document.createElement('div');
+    d.className = 'bio-question';
+    d.innerHTML = `<p>${item.q}</p><div class="bio-options">${
+      item.opts.map((o,oi) => `<div class="bio-option" onclick="selectBio(${qi},${oi},${o[1]},this)">${o[0]}</div>`).join('')
+    }</div>`;
+    c.appendChild(d);
+  });
+}
+
+function selectBio(qi,oi,score,el) {
+  el.closest('.bio-options').querySelectorAll('.bio-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  bioAnswers[qi] = score;
+}
+
+function calcBioAge() {
+  if (Object.keys(bioAnswers).length < 15) { alert(`Ответьте на все вопросы. Отвечено: ${Object.keys(bioAnswers).length} из 15`); return; }
+  const passport = parseInt(prompt("Введите ваш паспортный возраст (лет):"));
+  if (!passport || passport < 10 || passport > 100) { alert("Введите корректный возраст."); return; }
+  const total  = Object.values(bioAnswers).reduce((a,b) => a+b, 0);
+  const bioAge = Math.max(18, Math.round(passport + total));
+  const diff   = bioAge - passport;
+  document.getElementById('bioResultNum').textContent = bioAge + " лет";
+  document.getElementById('bioResultText').textContent =
+    diff <= -2 ? "Отлично! Организм моложе паспортного возраста." :
+    diff <=  2 ? "Хороший результат. Биологический возраст соответствует паспортному." :
+    diff <=  5 ? "Есть зоны для улучшения. Изменения в питании и образе жизни помогут." :
+                 "Биологический возраст превышает паспортный. Рекомендуется консультация специалиста.";
+  const r = document.getElementById('bioResult');
+  r.style.display = "block";
+  r.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+// ===== КБЖУ =====
+function calcKBJU() {
+  const gender   = document.getElementById('kGender').value;
+  const age      = parseFloat(document.getElementById('kAge').value);
+  const height   = parseFloat(document.getElementById('kHeight').value);
+  const weight   = parseFloat(document.getElementById('kWeight').value);
+  const activity = parseFloat(document.getElementById('kActivity').value);
+  const goal     = parseFloat(document.getElementById('kGoal').value);
+  if (!age || !height || !weight) { alert("Заполните все поля."); return; }
+  const bmr  = gender === 'f' ? 10*weight + 6.25*height - 5*age - 161 : 10*weight + 6.25*height - 5*age + 5;
+  const tdee = Math.round(bmr * activity + goal);
+  const prot = Math.round(weight * 1.8);
+  const fat  = Math.round(tdee * 0.28 / 9);
+  const carb = Math.max(0, Math.round((tdee - prot*4 - fat*9) / 4));
+  document.getElementById('kCal').textContent  = tdee;
+  document.getElementById('kProt').textContent = prot;
+  document.getElementById('kFat').textContent  = fat;
+  document.getElementById('kCarb').textContent = carb;
+  const r = document.getElementById('kbjuResult');
+  r.style.display = "block";
+  r.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+// ===== ОПРОСНИК — НЕЖЕЛАТЕЛЬНЫЕ ПРОДУКТЫ =====
+const quizItems = [
+  { id:'lactose', icon:'🥛', name:'Непереносимость лактозы', hint:'Вздутие после молочных продуктов',
+    bad:['Молоко цельное','Сливки','Мороженое','Мягкие сыры (рикотта, маскарпоне)','Сгущённое молоко','Сметана (жирная)','Кефир (некоторые марки)'],
+    note:'Твёрдые сыры и топлёное масло обычно переносятся лучше — лактозы в них минимум.' },
+  { id:'gluten', icon:'🌾', name:'Чувствительность к глютену / целиакия', hint:'Дискомфорт после хлеба и выпечки',
+    bad:['Пшеничный хлеб и выпечка','Макароны из пшеницы','Рожь','Ячмень','Полба и спельта','Булгур, кускус','Манная крупа','Пиво'],
+    note:'Безопасные замены: рис, гречка, кукуруза, киноа, амарант.' },
+  { id:'sugar', icon:'🍬', name:'Лишний вес / диабет / высокий сахар', hint:'Хочется сладкого, скачки энергии',
+    bad:['Белый и коричневый сахар','Сладкие газировки','Конфеты и батончики','Торты, пирожные, печенье','Соки из пакетов','Белый хлеб и булки','Мёд в большом кол-ве','Сиропы (топинамбур, агава)'],
+    note:'Ягоды, горький шоколад 85%+ и целые фрукты — допустимы умеренно.' },
+  { id:'gut', icon:'🫃', name:'Проблемы с ЖКТ', hint:'Изжога, СРК, колит, гастрит',
+    bad:['Жареная еда','Острые специи и соусы','Алкоголь','Кофе натощак','Сырая белокочанная капуста','Бобовые в больших кол-вах','Газированные напитки','Грибы (тяжелы для переваривания)'],
+    note:'Предпочтительная термическая обработка при ЖКТ-проблемах: варка, запекание, пар.' },
+  { id:'thyroid', icon:'🦋', name:'Проблемы с щитовидной железой', hint:'Гипотиреоз, аутоиммунный тиреоидит',
+    bad:['Сырая капуста всех видов (брокколи, цветная, белокочанная)','Соя и тофу в больших кол-вах','Пшено (просо)','Арахис','Сырой шпинат в больших кол-вах','Репа, брюква сырые'],
+    note:'При тепловой обработке зобогенный эффект значительно снижается. Важен баланс йода.' },
+  { id:'heart', icon:'❤️', name:'Заболевания сердца и сосудов', hint:'Гипертония, атеросклероз, холестерин',
+    bad:['Трансжиры (маргарин, фастфуд, дешёвая выпечка)','Колбасы, сосиски, переработанное мясо','Избыток соли (> 5 г/день)','Субпродукты в избытке (печень, почки)','Жирные молочные продукты в большом кол-ве','Кокосовое масло в избытке'],
+    note:'Средиземноморский рацион (рыба, оливковое масло, овощи, орехи) — доказанно снижает кардиориски.' },
+  { id:'kidneys', icon:'🫘', name:'Заболевания почек', hint:'ХБП, мочекаменная болезнь, повышенный креатинин',
+    bad:['Избыток животного белка (> 1,2 г/кг)','Соль и солёные продукты','Щавель и шпинат (оксалаты)','Крепкие мясные бульоны','Алкоголь','Кофе в большом кол-ве','Продукты с высоким содержанием калия (при ХБП)'],
+    note:'При ХБП рацион строго индивидуален — обязательна совместная работа нефролога и нутрициолога.' },
+  { id:'allergy', icon:'🌰', name:'Пищевая аллергия', hint:'Реакции на еду, сыпь, отёки',
+    bad:['Арахис','Древесные орехи (грецкий, кешью, миндаль, фундук)','Коровье молоко','Яйца','Рыба','Морепродукты (креветки, крабы, мидии)','Пшеница / глютен','Соя'],
+    note:'Аллергия подтверждается анализами IgE. Непереносимость без иммунного ответа — отдельный тип, определяется иначе.' },
+];
+
+const quizSelected = new Set();
+
+function renderQuiz() {
+  const c = document.getElementById('quizChecks');
+  quizItems.forEach(item => {
+    const d = document.createElement('label');
+    d.className = 'quiz-check';
+    d.innerHTML = `<input type="checkbox" value="${item.id}"><span class="quiz-icon">${item.icon}</span><div><div class="quiz-check-name">${item.name}</div><div class="quiz-check-hint">${item.hint}</div></div>`;
+    d.addEventListener('click', () => {
+      d.classList.toggle('selected');
+      if (quizSelected.has(item.id)) quizSelected.delete(item.id);
+      else quizSelected.add(item.id);
+    });
+    c.appendChild(d);
+  });
+}
+
+function showQuizResult() {
+  if (quizSelected.size === 0) { alert("Выберите хотя бы один пункт."); return; }
+
+  const selected = quizItems.filter(i => quizSelected.has(i.id));
+  let html = '';
+  selected.forEach(item => {
+    html += `<div class="prod-group">
+      <h3>${item.icon} ${item.name}</h3>
+      <div class="prod-tags">${item.bad.map(p => `<span class="prod-tag bad">${p}</span>`).join('')}</div>
+      <p class="prod-note">💡 ${item.note}</p>
+    </div>`;
+  });
+
+  document.getElementById('quizResult').innerHTML = html;
+  document.getElementById('qStep1').classList.remove('active');
+  document.getElementById('qStep2').classList.add('active');
+  document.getElementById('qStep2').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function resetQuiz() {
+  quizSelected.clear();
+  document.querySelectorAll('.quiz-check').forEach(c => c.classList.remove('selected'));
+  document.getElementById('qStep1').classList.add('active');
+  document.getElementById('qStep2').classList.remove('active');
+}
+
+renderBioQuestions();
+renderQuiz();
+</script>
+</body>
+</html>
